@@ -1,15 +1,150 @@
-﻿<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
- 
-  <meta charset="UTF-8">
-
-<title></title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee — Ceremony in every cup</title>
+  <meta name="description" content="Slow-roasted beans, silky steamed milk and golden caramel, poured fresh every morning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body dir="rtl">
-<h1>به صفحه من خوش امدید</h1>
-<p><a href="کتاب دیجیتال/book.html">کتاب</a></p>
+<body>
+  <canvas id="scene" role="img" aria-label="Interactive 3D scene of a steaming latte with floating coffee beans."></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand__name">Coffee</span>
+      <span class="brand__tag">Coffee shop</span>
+    </a>
 
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#top" class="is-active">Home</a>
+      <a href="#coffee">Coffee</a>
+      <a href="#menu">Drinks</a>
+      <a href="#contact">Contact</a>
+      <a href="#menu">Pages</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.4-3.6 4-5.3 7.2-5.3s5.8 1.7 7.2 5.3"/></svg>
+      </button>
+      <button class="icon-btn icon-btn--cart" type="button" aria-label="Cart, 2 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-dot">2</span>
+      </button>
+      <a class="btn btn--gold" href="#menu">Order now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <p class="eyebrow">Fresh &amp; creamy</p>
+        <h1 class="hero__title">Ceremony in<br>every cup</h1>
+        <p class="hero__text">Slow-roasted single-origin beans, silky steamed milk and a whisper of golden caramel — poured fresh each morning in our little corner of the city.</p>
+        <a class="btn btn--cream" href="#coffee">Read more</a>
+        <div class="hero__dots" aria-hidden="true">
+          <span class="is-active"></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="coffee">
+      <div class="story__grid">
+        <figure class="card card--media reveal">
+          <img src="assets/latte.webp" alt="A latte with poured latte art" width="900" height="900" loading="lazy">
+        </figure>
+
+        <div class="story__text reveal">
+          <p class="eyebrow">Our ritual</p>
+          <h2 class="story__title">Coffee<br>Coffee</h2>
+          <p class="story__body">Every cup begins at dawn: beans ground to order, milk steamed to a velvet microfoam, latte art poured by hand. Nothing rushed, nothing hidden — just the slow ceremony of a good cup.</p>
+          <a class="btn btn--solid" href="#menu">Explore the menu</a>
+        </div>
+
+        <figure class="card card--media card--tall reveal">
+          <img src="assets/hero-iced-coffee.webp" alt="Iced coffee with cream on a sunlit table" width="900" height="900" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="menu__head reveal">
+        <p class="eyebrow">The menu</p>
+        <h2 class="menu__title">Brewed to order</h2>
+      </div>
+
+      <ul class="menu__grid">
+        <li class="card card--product reveal">
+          <img src="assets/espresso.webp" alt="Espresso" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Espresso</h3><span>2.80</span></div>
+          <p class="card__note">Double shot · 25 ml</p>
+        </li>
+        <li class="card card--product reveal">
+          <img src="assets/latte.webp" alt="Latte" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Latte</h3><span>4.20</span></div>
+          <p class="card__note">Silky microfoam · rosetta</p>
+        </li>
+        <li class="card card--product reveal">
+          <img src="assets/flat-white.webp" alt="Flat white" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Flat white</h3><span>4.00</span></div>
+          <p class="card__note">Velvet milk · double ristretto</p>
+        </li>
+        <li class="card card--product reveal">
+          <img src="assets/macchiato.webp" alt="Macchiato" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Macchiato</h3><span>3.40</span></div>
+          <p class="card__note">Espresso · milk foam</p>
+        </li>
+        <li class="card card--product reveal">
+          <img src="assets/vienna.webp" alt="Vienna coffee" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Vienna</h3><span>4.60</span></div>
+          <p class="card__note">Whipped cream · cocoa</p>
+        </li>
+        <li class="card card--product reveal">
+          <img src="assets/iced-latte.webp" alt="Iced latte" width="900" height="900" loading="lazy">
+          <div class="card__row"><h3>Iced latte</h3><span>4.40</span></div>
+          <p class="card__note">Cold milk · clear ice</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="quote">
+      <p class="quote__text reveal">“A cup should be poured slowly enough that you can smell the morning changing.”</p>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__col">
+      <span class="brand__name">Coffee</span>
+      <p>Small-batch roasting, poured by hand since 2019.</p>
+    </div>
+    <div class="footer__col">
+      <h3>Visit</h3>
+      <p>12 Aroma Lane<br>Tallinn, Estonia</p>
+    </div>
+    <div class="footer__col">
+      <h3>Hours</h3>
+      <p>Mon — Sun<br>7:00 — 19:00</p>
+    </div>
+    <div class="footer__col">
+      <h3>Write</h3>
+      <p>hello@coffee.studio<br>+372 5555 0134</p>
+    </div>
+    <p class="footer__legal">© 2026 Coffee. All rights reserved.</p>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
 </body>
-</html> 
+</html>
