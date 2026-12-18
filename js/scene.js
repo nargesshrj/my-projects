@@ -100,7 +100,7 @@ function steamTexture() {
     const x = w / 2 + sway + (Math.random() - 0.5) * w * 0.09;
     const r = w * (0.1 + 0.17 * Math.sin(t * Math.PI)) * (0.75 + Math.random() * 0.45);
     const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-    const alpha = 0.34 * (1 - t * 0.45);
+    const alpha = 0.5 * (1 - t * 0.42);
     grad.addColorStop(0, `rgba(255,255,255,${alpha})`);
     grad.addColorStop(0.55, `rgba(255,253,248,${alpha * 0.4})`);
     grad.addColorStop(1, 'rgba(255,252,246,0)');
@@ -488,7 +488,8 @@ export function createScene(canvas) {
   const steamTex = steamTexture();
   const steamLayers = [];
   const steamGroup = new THREE.Group();
-  steamGroup.position.set(0, 0.95, 0.3);
+  // sits right on the crema so the plume reads as rising out of the cup
+  steamGroup.position.set(0, 0.72, 0.14);
   scene.add(steamGroup);
 
   for (let i = 0; i < 3; i += 1) {
@@ -501,13 +502,15 @@ export function createScene(canvas) {
       transparent: true,
       depthWrite: false,
       opacity: 0,
-      color: 0xfffdf8,
+      color: 0xe2dbd0,
     });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.72 + i * 0.18, 1.9 + i * 0.18), mat);
-    mesh.position.set((i - 1) * 0.1, 0.95 + i * 0.08, -i * 0.06);
+    const h = 1.42 + i * 0.24;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.68 + i * 0.2, h), mat);
+    mesh.position.set((i - 1) * 0.13, h * 0.42, -i * 0.05);
     mesh.userData.speed = 0.055 + i * 0.022;
     mesh.userData.phase = i * 1.7;
     mesh.userData.baseX = mesh.position.x;
+    mesh.userData.baseY = mesh.position.y;
     steamGroup.add(mesh);
     steamLayers.push(mesh);
   }
@@ -590,10 +593,12 @@ export function createScene(canvas) {
   /* ---------- golden ribbon ---------- */
 
   const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xe3b36a,
-    metalness: 1,
-    roughness: 0.2,
-    envMapIntensity: 1.9,
+    color: 0xdfa04a,
+    metalness: 0.88,
+    roughness: 0.26,
+    envMapIntensity: 1.6,
+    emissive: new THREE.Color('#8a4a09'),
+    emissiveIntensity: 0.45,
     side: THREE.DoubleSide,
   });
 
@@ -602,42 +607,42 @@ export function createScene(canvas) {
   ribbonPivot.add(ribbonSpin);
   scene.add(ribbonPivot);
 
+  // wide satin ribbon wrapping the mug: front-left, behind, then front-right
+  const wrapPoints = [];
+  const wrapSteps = 64;
+  for (let i = 0; i <= wrapSteps; i += 1) {
+    const t = i / wrapSteps;
+    const angle = 2.15 + t * 4.5;
+    const radius = 1.12 - 0.12 * t;
+    wrapPoints.push(new THREE.Vector3(
+      Math.cos(angle) * radius,
+      -0.25 + t * 2.0,
+      Math.sin(angle) * radius,
+    ));
+  }
+  const wrap = new THREE.Mesh(
+    ribbonGeometry(
+      new THREE.CatmullRomCurve3(wrapPoints),
+      (t) => 0.02 + 0.36 * Math.min(1, Math.sin(Math.PI * t) * 4),
+      220,
+    ),
+    goldMat,
+  );
+  ribbonSpin.add(wrap);
+
+  // tail arcing over the mug
   const sweepCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-2.9, 2.25, -1.7),
-    new THREE.Vector3(-1.7, 2.05, -1.0),
-    new THREE.Vector3(-0.5, 1.8, -0.5),
-    new THREE.Vector3(0.7, 1.92, -0.25),
-    new THREE.Vector3(2.0, 2.4, -0.9),
+    new THREE.Vector3(-1.95, 1.1, -0.5),
+    new THREE.Vector3(-0.95, 1.6, -0.32),
+    new THREE.Vector3(0.2, 1.78, -0.38),
+    new THREE.Vector3(1.35, 1.52, -0.52),
+    new THREE.Vector3(2.15, 1.15, -0.95),
   ]);
   const sweep = new THREE.Mesh(
-    ribbonGeometry(sweepCurve, (t) => 0.1 + 0.52 * Math.sin(Math.PI * t) ** 0.8, 160),
+    ribbonGeometry(sweepCurve, (t) => 0.06 + 0.3 * Math.sin(Math.PI * t) ** 0.8, 160),
     goldMat,
   );
   ribbonSpin.add(sweep);
-
-  const spiralPoints = [];
-  for (let i = 0; i <= 40; i += 1) {
-    const t = i / 40;
-    const angle = 0.5 - t * 3.1;
-    const radius = 1.3 + 0.26 * Math.sin(t * Math.PI * 1.3);
-    spiralPoints.push(new THREE.Vector3(Math.cos(angle) * radius, -0.6 + t * 2.75, Math.sin(angle) * radius - 0.1));
-  }
-  const spiral = new THREE.Mesh(
-    ribbonGeometry(new THREE.CatmullRomCurve3(spiralPoints), (t) => 0.05 + 0.2 * Math.sin(Math.PI * t) ** 0.7, 220),
-    goldMat,
-  );
-  ribbonSpin.add(spiral);
-
-  const curlCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.55, -0.75, 0.85),
-    new THREE.Vector3(-1.25, -0.25, 0.95),
-    new THREE.Vector3(-0.8, 0.2, 1.0),
-  ]);
-  const curl = new THREE.Mesh(
-    ribbonGeometry(curlCurve, (t) => 0.04 + 0.24 * Math.sin(Math.PI * t), 60),
-    goldMat,
-  );
-  ribbonSpin.add(curl);
 
   /* ---------- coffee beans ---------- */
 
@@ -672,10 +677,11 @@ export function createScene(canvas) {
   const beanHolders = [];
   const beanMeshes = [];
   const beanList = isSmall() ? beanLayout.filter((_, i) => i % 2 === 0) : beanLayout;
+  const spread = isSmall() ? 0.5 : 0.78;
 
   beanList.forEach(([x, y, z, s], i) => {
     const holder = new THREE.Group();
-    holder.position.set(x, y, z);
+    holder.position.set(x * spread, y, z);
     const mesh = new THREE.Mesh(beanGeo, beanMat);
     mesh.scale.setScalar(s);
     mesh.rotation.set(Math.random() * TAU, Math.random() * TAU, Math.random() * TAU);
@@ -693,12 +699,20 @@ export function createScene(canvas) {
 
   // out-of-focus beans in the foreground
   const bokehTex = bokehBeanTexture();
-  const bokehLayout = [
-    [-2.9, -1.35, 2.6, 2.1, 0.9],
-    [2.85, -1.1, 2.4, 1.7, 0.85],
-    [2.2, 2.0, 2.2, 1.35, 0.7],
-    [-2.6, 2.1, 2.3, 1.25, 0.65],
-  ];
+  // close to the lens: large, soft beans that frame the cup and sell the depth
+  const bokehLayout = isSmall()
+    ? [
+      [-0.92, 1.55, 2.45, 1.55, 0.6],
+      [0.86, -0.15, 2.35, 1.35, 0.5],
+      [-0.78, 0.25, 2.3, 1.15, 0.42],
+      [0.74, 1.95, 2.5, 1.25, 0.45],
+    ]
+    : [
+      [-1.78, 1.82, 2.45, 2.0, 0.62],
+      [1.5, 1.1, 2.35, 1.7, 0.5],
+      [-1.45, 0.78, 2.3, 1.4, 0.42],
+      [1.35, 2.25, 2.5, 1.3, 0.45],
+    ];
   const bokehBeans = [];
   bokehLayout.forEach(([x, y, z, scale, opacity], i) => {
     const sprite = new THREE.Mesh(
@@ -748,7 +762,7 @@ export function createScene(canvas) {
   const iceList = isSmall() ? iceLayout.filter((_, i) => i % 2 === 0) : iceLayout;
   iceList.forEach(([x, y, z, s], i) => {
     const holder = new THREE.Group();
-    holder.position.set(x, y, z);
+    holder.position.set(x * spread, y, z);
     const mesh = new THREE.Mesh(iceGeo, iceMat);
     mesh.scale.setScalar(s);
     mesh.rotation.set(Math.random() * TAU, Math.random() * TAU, Math.random() * TAU);
@@ -809,10 +823,11 @@ export function createScene(canvas) {
     ribbonSpin.rotation.z = Math.sin(t * 0.3) * 0.02;
 
     for (const layer of steamLayers) {
-      const { speed, phase, baseX } = layer.userData;
+      const { speed, phase, baseX, baseY } = layer.userData;
       layer.material.map.offset.y -= speed * 0.016;
-      layer.material.opacity = 0.52 + 0.08 * Math.sin(t * 0.9 + phase);
-      layer.position.x = baseX + Math.sin(t * 0.55 + phase) * 0.07;
+      layer.material.opacity = 0.6 + 0.12 * Math.sin(t * 0.9 + phase);
+      layer.position.x = baseX + Math.sin(t * 0.55 + phase) * 0.08;
+      layer.position.y = baseY + Math.sin(t * 0.42 + phase) * 0.06;
       layer.quaternion.copy(camera.quaternion);
       layer.rotateZ(Math.sin(t * 0.4 + phase) * 0.06);
     }

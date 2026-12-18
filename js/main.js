@@ -28,7 +28,7 @@ if (objects) {
   const { mugPivot, splashPivot, ribbonPivot, pedestal, steamGroup, beanHolders, iceHolders, bokehBeans } = objects;
 
   if (reduceMotion) {
-    steamGroup.position.y = 0.95;
+    steamGroup.position.y = 0.72;
   } else {
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
